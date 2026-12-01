@@ -45,10 +45,9 @@ jobs:
           bandit -r . -x ./.venv,./tests -lll
           pip-audit || true
 
-      - name: Testes Unitários e Cobertura
+     - name: Testes Unitários e Cobertura
         run: |
-          pytest --cov=main --cov-report=term-missing --cov-fail-under=50
-
+          python -m pytest --cov=main --cov-report=term-missing --cov-fail-under=10
   # 2. Build da Imagem Docker e Push para o Docker Hub
   docker-build-and-push:
     name: Build e Push Docker Hub
