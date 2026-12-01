@@ -38,7 +38,7 @@ fun HomeScreen(vm: PetGuardViewModel, onConnectCamera: () -> Unit = { vm.navigat
             Text("Nenhum pet cadastrado", color = MaterialTheme.colorScheme.onSurface, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
             Text("Cadastre seu primeiro pet para acompanhar a rotina e configurar o monitoramento.",
                 Modifier.padding(top = 8.dp, bottom = 18.dp), color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-            Button(onClick = vm::requestAddPet) { Text("Cadastrar meu primeiro pet") }
+            Button(onClick = vm::requestAddPet) { Text("Cadastrar o pet") }
             if (vm.localSessionMode) Text("Modo local: os dados ficam nesta sessão e não são sincronizados.",
                 Modifier.padding(top = 14.dp), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
         }
