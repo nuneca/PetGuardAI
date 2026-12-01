@@ -1,14 +1,15 @@
 from fastapi.testclient import TestClient
-from main import app  # Se usar Flask, avise que ajustamos para app.test_client()
+from main import app
 
 client = TestClient(app)
 
 
-def test_app_exists():
-    assert app is not None
-
-
-def test_docs_ou_rota_principal():
-    # Testa a documentação automática do FastAPI (sempre existe e garante cobertura inicial)
+def test_docs_disponivel():
     response = client.get("/docs")
     assert response.status_code == 200
+
+
+def test_openapi_schema_disponivel():
+    response = client.get("/openapi.json")
+    assert response.status_code == 200
+    assert "openapi" in response.json()
