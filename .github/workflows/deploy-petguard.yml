@@ -10,7 +10,6 @@ env:
   IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/pet-guard-api
 
 jobs:
-  # 1. Build, Lint, Segurança, Testes e Cobertura
   ci-checks-and-build:
     name: Qualidade, Segurança e Testes
     runs-on: ubuntu-latest
@@ -45,10 +44,10 @@ jobs:
           bandit -r . -x ./.venv,./tests -lll
           pip-audit || true
 
-     - name: Testes Unitários e Cobertura
+      - name: Testes Unitários e Cobertura
         run: |
           python -m pytest --cov=main --cov-report=term-missing --cov-fail-under=10
-  # 2. Build da Imagem Docker e Push para o Docker Hub
+
   docker-build-and-push:
     name: Build e Push Docker Hub
     needs: ci-checks-and-build
@@ -75,7 +74,6 @@ jobs:
             ${{ env.IMAGE_NAME }}:latest
             ${{ env.IMAGE_NAME }}:${{ github.sha }}
 
-  # 3. Instanciação do Container em Produção
   deploy-production:
     name: Deploy em Produção via SSH
     needs: docker-build-and-push
