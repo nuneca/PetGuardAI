@@ -964,7 +964,7 @@ def get_pet_daily_goals(pet_id: str, user: dict = Depends(require_camera_owner))
 
 @app.post("/analisar-frame")
 async def analisar_frame(file: UploadFile = File(...), user: dict = Depends(require_camera_owner)):
-    global posicoes_anteriores, sessoes_interacao
+  #  global posicoes_anteriores, sessoes_interacao
 
     contents = await file.read(8 * 1024 * 1024 + 1)
     if len(contents) > 8 * 1024 * 1024:
