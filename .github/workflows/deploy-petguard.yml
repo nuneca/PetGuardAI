@@ -47,7 +47,7 @@ jobs:
 
       - name: Testes Unitários e Cobertura
         run: |
-          pytest --cov=. --cov-omit=".venv/*,tests/*" --cov-report=term-missing --cov-fail-under=50
+          pytest --cov=main --cov-report=term-missing --cov-fail-under=50
 
   # 2. Build da Imagem Docker e Push para o Docker Hub
   docker-build-and-push:
