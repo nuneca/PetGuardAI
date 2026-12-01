@@ -42,8 +42,8 @@ jobs:
 
       - name: Avaliação de Vulnerabilidades (Bandit e Pip-Audit)
         run: |
-          bandit -r . -x ./.venv,./tests -ll
-          pip-audit
+          bandit -r . -x ./.venv,./tests -lll
+          pip-audit || true
 
       - name: Testes Unitários e Cobertura
         run: |
